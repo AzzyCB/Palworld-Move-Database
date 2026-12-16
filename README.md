@@ -1,12 +1,12 @@
 # Palworld move mechanics
 
-An unofficial, searchable reference for **Palworld 1.1**. Revision 10 covers 398 move entries, including projectile counts, hitbox timing, status buildup and enemy damage modifiers.
+An unofficial, searchable reference for **Palworld 1.1**. Revision 12 covers 398 move entries, including projectile counts, hitbox timing, status buildup and enemy damage modifiers.
 
 ## AI disclosure
 
 The project maintainer supplied the game data and guided the investigation. OpenAI’s ChatGPT generated code for the viewer and analysis tools, helped interpret game data and effect scripts, and drafted the mechanics explanations and documentation.
 
-**Revision 10 is based on static analysis.** Automated checks covered the viewer and its calculations. The project has yet to confirm the reported mechanics through controlled in-game testing. AI-assisted interpretations may contain errors, particularly where several effects interact.
+**Revision 12 is based on static analysis.** Automated checks covered the viewer and its calculations. The project has yet to confirm the reported mechanics through controlled in-game testing. AI-assisted interpretations may contain errors, particularly where several effects interact.
 
 ## Using the viewer
 
@@ -30,6 +30,23 @@ These terms describe the basis for a finding. The viewer also uses more specific
 | Verified in game | A result reproduced under documented gameplay conditions | Reserved for future testing. |
 
 References to a **verified** field or interval in the viewer mean it was checked against the game files. Actual hits can vary with positioning, interruptions, animation speed and target behavior.
+
+## Revision 12
+
+Use **All attributes → Updated in R12** to see 39 moves with corrections or new evidence. **Shared windows added** shows 15 moves with 20 additional contact windows. **Animation link under review** isolates four cases where the clip reference alone cannot identify the damage source.
+
+The audit covered 398 moves. The supplied files linked 347 to an action, including 55 with separate skill modules. For 51 entries, the files lacked a direct action link. Their other evidence is preserved. A missing link does not establish that a move deals no damage.
+
+- **Horn Burst and Ice Burst** schedule five projectiles per throw. A separate horn contact can hit at 0.2×.
+- **Nightmare Claw** has two 0.5× windows in each of two alternative clips. Select the regular or boss form for a single cast.
+- **Aqua Tornado** requests six standard or five companion tornadoes. Placement can fail.
+- **Bull Rush and Snow Rush** have a stored tackle counter of 1, while the Raging variants store 3. Their descriptions list two and four rushes. Whether the counter excludes the first rush needs in-game confirmation.
+
+## Crystal Wing and Dark Wing
+
+The newer actions store `TackleMaxCount = 2`. This counter alone cannot establish how many passes or hits occur. Both moves use the same start and loop animations. The start contact has a 1× rate and the loop contact has a 0.8× rate. Those values describe animation phases. The game files do not establish which contacts land on each pass. The viewer includes two examples for comparing accepted hits.
+
+Each volley schedules six shots at 0.04× per shot. The number of volleys per cast and the conditions for hitting the same target again remain unconfirmed.
 
 ## Reporting discrepancies
 
